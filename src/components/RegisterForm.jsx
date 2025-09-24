@@ -1,5 +1,5 @@
-import axios from "axios";
 import { useState } from "react";
+import { api } from "../api/api";
 
 const RegisterForm = () => {
     const [username, setUsername] = useState("");
@@ -11,7 +11,7 @@ const RegisterForm = () => {
     const handleRegister = async (e) => {
         e.preventDefault();
         try {
-            const response = await axios.post("/auth/register", {
+            const response = await api.post("/auth/register", {
                 username,
                 email,
                 password,
